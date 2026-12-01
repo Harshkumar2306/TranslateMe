@@ -66,7 +66,6 @@ export function App() {
         setActiveTab={setActiveTab}
         isDark={isDark}
         toggleTheme={toggleTheme}
-        modelInfo={modelInfo}
       />
 
       <main className="flex-1 pb-28 sm:pb-16">

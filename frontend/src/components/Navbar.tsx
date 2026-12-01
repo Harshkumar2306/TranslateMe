@@ -15,14 +15,11 @@ import {
   ChevronRight,
 } from 'lucide-react';
 
-import { ModelInfo } from '../types';
-
 interface NavbarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
   isDark: boolean;
   toggleTheme: () => void;
-  modelInfo?: ModelInfo | null;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -30,7 +27,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   setActiveTab,
   isDark,
   toggleTheme,
-  modelInfo,
 }) => {
   const [isMoreMenuOpen, setIsMoreMenuOpen] = useState(false);
 
@@ -122,21 +118,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             </nav>
 
             <div className="flex items-center gap-2.5 shrink-0">
-              {modelInfo && (
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('model')}
-                  title="View active PyTorch model specifications"
-                  className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-100/80 dark:hover:bg-emerald-950/70 transition-colors whitespace-nowrap"
-                >
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="font-mono">
-                    {modelInfo.num_parameters.split('(')[1]?.replace(')', '') || modelInfo.num_parameters}
-                  </span>
-                  <span className="text-emerald-500/60">•</span>
-                  <span className="uppercase font-mono text-[10px]">{modelInfo.device}</span>
-                </button>
-              )}
               <button
                 type="button"
                 onClick={toggleTheme}
